@@ -1,0 +1,1182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Chaiholic — Happy Birthday ☕</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #150e0a;
+      --roast: #221610;
+      --caramel: #c8874a;
+      --amber: #eab36c;
+      --terracotta: #b86643;
+      --cream: #faf1e4;
+      --latte: #e5d2b8;
+      --glass-bg: rgba(42, 27, 18, 0.58);
+      --glass-border: rgba(234, 179, 108, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 20% 8%, #2e1d13 0%, #19100b 48%, #0f0906 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-cafe {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Subtle film grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Bokeh & Confetti Canvases */
+    #bokeh-canvas, #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bokeh-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 55; }
+
+    /* Soft Warm Glow Orbs */
+    .warm-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      animation: driftOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-left {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #c87b3e, transparent 70%);
+      bottom: -90px; left: -80px;
+    }
+    .orb-right {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #eab36c, transparent 70%);
+      top: -70px; right: -70px;
+      animation-delay: -6s;
+    }
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -18px) scale(1.1); }
+    }
+
+    /* Cozy Cafe Glass Card */
+    .cafe-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 232, 198, 0.08);
+    }
+
+    /* Primary Chai Button */
+    .btn-chai {
+      background: linear-gradient(135deg, #d89655 0%, #b86643 100%);
+      color: #1c110a;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(200, 128, 66, 0.35), inset 0 1px 0 rgba(255, 240, 215, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .btn-chai:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(200, 128, 66, 0.48);
+    }
+    .btn-chai:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Special Golden Cafe-Ticket Passes */
+    .golden-pass {
+      position: relative;
+      background: linear-gradient(135deg, rgba(242, 196, 125, 0.16) 0%, rgba(184, 102, 67, 0.12) 100%);
+      border: 1.5px dashed rgba(234, 179, 108, 0.58);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 0 20px rgba(234, 179, 108, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .golden-pass:hover {
+      transform: translateY(-3px) scale(1.015);
+      border-color: rgba(242, 196, 125, 0.92);
+      box-shadow: 0 16px 36px rgba(200, 128, 66, 0.28), inset 0 0 24px rgba(234, 179, 108, 0.16);
+    }
+    .golden-pass::before,
+    .golden-pass::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #170f0a;
+      transform: translateY(-50%);
+      border: 1.5px solid rgba(234, 179, 108, 0.45);
+    }
+    .golden-pass::before { left: -9px; }
+    .golden-pass::after { right: -9px; }
+    .pass-stamp {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f2c47d;
+      border: 1px solid rgba(242, 196, 125, 0.45);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(200, 128, 66, 0.14);
+    }
+
+    /* Ingredient Pill Buttons */
+    .ingredient-btn {
+      background: rgba(250, 241, 228, 0.06);
+      border: 1px solid rgba(234, 179, 108, 0.28);
+      color: var(--cream);
+      transition: all 0.22s ease;
+    }
+    .ingredient-btn:hover {
+      background: rgba(234, 179, 108, 0.14);
+      border-color: rgba(234, 179, 108, 0.55);
+      transform: translateY(-2px);
+    }
+    .ingredient-btn.added {
+      background: rgba(200, 135, 74, 0.24);
+      border-color: rgba(234, 179, 108, 0.7);
+      box-shadow: 0 0 18px rgba(234, 179, 108, 0.18);
+    }
+
+    /* Scroll Fade In */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rising Steam Wisps */
+    .steam-path {
+      fill: none;
+      stroke: rgba(250, 241, 228, 0.42);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      animation: steamRise 3.4s ease-in-out infinite;
+    }
+    .steam-2 { animation-delay: 0.9s; stroke: rgba(234, 179, 108, 0.38); }
+    .steam-3 { animation-delay: 1.8s; stroke: rgba(250, 241, 228, 0.32); }
+
+    @keyframes steamRise {
+      0% { transform: translateY(6px) scaleY(0.8); opacity: 0; }
+      35% { opacity: 0.75; }
+      75% { opacity: 0.35; }
+      100% { transform: translateY(-18px) scaleY(1.15); opacity: 0; }
+    }
+
+    /* Floating Mini Sparkles in Brewing Station */
+    .float-pop {
+      position: absolute;
+      pointer-events: none;
+      animation: popUpFloat 1.3s ease-out forwards;
+      font-size: 1.25rem;
+      z-index: 20;
+    }
+    @keyframes popUpFloat {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      25% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+    }
+
+    /* Chai Liquid Level inside Cup */
+    #chai-liquid {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), fill 0.6s ease;
+      transform-origin: bottom center;
+    }
+
+    /* Polaroid / Cafe Coaster Flip Cards */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+      height: 170px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.68s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.35rem;
+      text-align: center;
+    }
+    .flip-card-front {
+      background: linear-gradient(155deg, rgba(250, 241, 228, 0.08), rgba(184, 102, 67, 0.08));
+      border: 1px dashed rgba(234, 179, 108, 0.35);
+    }
+    .flip-card-back {
+      background: linear-gradient(155deg, #f8eee0 0%, #ead8bf 100%);
+      color: #2b1d13;
+      border: 4px solid #fff9f0;
+      border-bottom-width: 14px;
+      transform: rotateY(180deg);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Candle Flames & Smoke */
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 1.5s ease-in-out infinite alternate;
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+    .flame.delay-1 { animation-delay: 0.25s; }
+    .flame.delay-2 { animation-delay: 0.5s; }
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.15) translateY(8px);
+      animation: none;
+    }
+    @keyframes flicker {
+      0% { transform: rotate(-2.5deg) scale(1); }
+      40% { transform: rotate(2deg) scale(1.07, 0.95); }
+      75% { transform: rotate(-1.5deg) scale(0.97, 1.06); }
+      100% { transform: rotate(1.8deg) scale(1.04, 0.98); }
+    }
+
+    .smoke {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+    .smoke.active {
+      animation: riseSmoke 2.3s ease-out forwards;
+    }
+    @keyframes riseSmoke {
+      0% { opacity: 0.65; transform: translateY(0) scale(0.6); }
+      50% { opacity: 0.32; transform: translateY(-24px) translateX(7px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-50px) translateX(-5px) scale(1.55); }
+    }
+
+    /* Handwritten Cafe Stationery Letter */
+    .stationery-paper {
+      background: linear-gradient(180deg, #fcf4e7 0%, #f3e4cc 100%);
+      color: #2d1f14;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      position: relative;
+    }
+    .stationery-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(155, 118, 82, 0.14) 32px
+      );
+      pointer-events: none;
+    }
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 112px;
+      height: 26px;
+      background: rgba(212, 163, 106, 0.52);
+      border-left: 1px dashed rgba(255, 255, 255, 0.35);
+      border-right: 1px dashed rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    /* Modals */
+    #smile-modal, #editor-modal {
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Film Grain + Ambient Layers -->
+  <div class="film-grain"></div>
+  <canvas id="bokeh-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="warm-orb orb-left"></div>
+  <div class="warm-orb orb-right"></div>
+
+  <!-- Top Right Floating Controls: Mute + Customize -->
+  <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button id="mute-btn" aria-label="Toggle chime sound" title="Toggle soft chime sound"
+      class="w-10 h-10 rounded-full cafe-card flex items-center justify-center text-amber-200/80 hover:text-amber-100 hover:scale-105 transition cursor-pointer">
+      <svg id="sound-on-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+      <svg id="sound-off-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+    </button>
+    <button id="open-editor-btn" aria-label="Customize card" title="Customize this card"
+      class="w-10 h-10 rounded-full cafe-card flex items-center justify-center text-amber-200/80 hover:text-amber-100 hover:scale-105 transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. WARM OPENING SCREEN (NO DATE REFERENCE)                -->
+  <!-- ========================================================= -->
+  <section id="opening-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ease-out"
+    style="background: radial-gradient(circle at 50% 38%, #342014 0%, #170f0a 72%);">
+    <div class="max-w-md w-full flex flex-col items-center">
+
+      <!-- Illustrated Steaming Kulhad / Chai Cup -->
+      <div class="relative mb-6 flex justify-center">
+        <div class="w-36 h-36 rounded-full bg-amber-400/10 blur-2xl absolute -inset-2"></div>
+        <svg viewBox="0 0 160 155" class="w-36 h-36 relative z-10 overflow-visible">
+          <path class="steam-path steam-1" d="M62 56 C54 44 68 34 60 20" />
+          <path class="steam-path steam-2" d="M80 54 C88 40 72 30 82 14" />
+          <path class="steam-path steam-3" d="M98 56 C90 42 104 34 96 20" />
+          <ellipse cx="80" cy="128" rx="48" ry="9" fill="#3a2315" />
+          <ellipse cx="80" cy="125" rx="42" ry="7" fill="#5c3823" />
+          <path d="M46 64 L54 120 Q80 130 106 120 L114 64 Z" fill="url(#clayGrad)" />
+          <path d="M48 76 Q80 84 112 76" fill="none" stroke="rgba(255,220,180,0.22)" stroke-width="1.5" />
+          <path d="M51 98 Q80 106 109 98" fill="none" stroke="rgba(60,30,15,0.25)" stroke-width="1.5" />
+          <ellipse cx="80" cy="64" rx="34" ry="8" fill="#5e321a" />
+          <ellipse cx="80" cy="64" rx="29" ry="5.5" fill="#9a5c32" />
+          <ellipse cx="80" cy="64" rx="34" ry="8" fill="none" stroke="#d89f6b" stroke-width="2" />
+          <defs>
+            <linearGradient id="clayGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8c4d2e" />
+              <stop offset="35%" stop-color="#c47849" />
+              <stop offset="75%" stop-color="#a85e36" />
+              <stop offset="100%" stop-color="#6e3a20" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <p class="text-amber-300/80 text-xs uppercase tracking-[0.26em] mb-3 font-medium">A warm cup for you</p>
+      <h1 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50 leading-snug mb-3">
+        Hey <span class="js-name">Chaiholic</span>...
+      </h1>
+      <p class="text-amber-100/75 text-base sm:text-lg leading-relaxed mb-9 max-w-xs">
+        I know you're going to receive so many wishes today, so I just wanted mine to feel a little warmer and a lot more yours. ☕
+      </p>
+
+      <button id="open-surprise-btn" class="btn-chai px-8 py-4 rounded-full text-base tracking-wide flex items-center gap-2.5 cursor-pointer">
+        <span>Brew Your Birthday Surprise</span>
+        <span class="text-lg">☕</span>
+      </button>
+
+      <p class="text-amber-200/40 text-xs mt-8">Made slowly, because you're worth it</p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MAIN COZY CAFE EXPERIENCE                                 -->
+  <!-- ========================================================= -->
+  <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 max-w-xl mx-auto px-5 pb-28">
+
+    <!-- 2. HERO BIRTHDAY REVEAL -->
+    <section class="min-h-[82vh] flex flex-col items-center justify-center text-center pt-14 pb-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full cafe-card text-amber-200 text-xs font-medium tracking-[0.18em] uppercase mb-7">
+        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span id="display-date">Happy Birthday to my favorite person</span>
+      </div>
+
+      <p class="font-serif-cafe italic text-2xl sm:text-3xl text-amber-200/90 mb-1">Happy Birthday,</p>
+      <h1 id="display-name" class="font-hand text-6xl sm:text-7xl text-amber-300 leading-none mb-7 drop-shadow-[0_0_25px_rgba(234,179,108,0.38)]">
+        Chaiholic
+      </h1>
+
+      <p class="text-amber-50/85 text-base sm:text-lg leading-relaxed max-w-md mx-auto mb-10">
+        Out of every wish coming your way today, I wanted to leave you something warm, personal, and as comforting as your favorite cup of chai.
+      </p>
+
+      <div class="flex flex-col items-center gap-2 text-amber-200/55 text-xs tracking-[0.22em] uppercase mt-4 animate-bounce">
+        <span>Scroll down</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE "POUR A CUP OF MEMORIES" STATION -->
+    <section class="fade-up py-12">
+      <div class="cafe-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <p class="text-amber-300/80 text-xs uppercase tracking-[0.22em] font-medium mb-1">Interactive Station</p>
+        <h2 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50 mb-2">Pour a Cup of Memories</h2>
+        <p class="text-amber-100/70 text-sm mb-6">Tap each ingredient to brew your birthday chai</p>
+
+        <div id="brew-stage" class="relative flex justify-center items-center my-4 h-44">
+          <svg viewBox="0 0 180 155" class="w-44 h-40 overflow-visible">
+            <g id="brew-steam" class="opacity-0 transition-opacity duration-700">
+              <path class="steam-path steam-1" d="M72 48 C65 36 78 26 70 12" />
+              <path class="steam-path steam-2" d="M90 46 C98 32 82 22 92 6" />
+              <path class="steam-path steam-3" d="M108 48 C100 34 114 26 106 12" />
+            </g>
+
+            <defs>
+              <clipPath id="cupClip">
+                <path d="M52 54 L60 126 Q90 135 120 126 L128 54 Z" />
+              </clipPath>
+            </defs>
+
+            <path d="M126 68 C148 68 148 106 122 106" fill="none" stroke="#d89f6b" stroke-width="5" stroke-linecap="round" />
+            <path d="M52 54 L60 126 Q90 135 120 126 L128 54 Z" fill="rgba(250, 241, 228, 0.08)" />
+
+            <g clip-path="url(#cupClip)">
+              <rect id="chai-liquid" x="45" y="54" width="90" height="85" fill="#9a5c32" style="transform: scaleY(0.18);" />
+            </g>
+
+            <path d="M52 54 L60 126 Q90 135 120 126 L128 54" fill="none" stroke="#e4b07a" stroke-width="2.5" />
+            <ellipse cx="90" cy="54" rx="38" ry="8" fill="none" stroke="#e4b07a" stroke-width="2.5" />
+            <ellipse cx="90" cy="134" rx="54" ry="8" fill="#3a2315" />
+            <ellipse cx="90" cy="132" rx="46" ry="6" fill="#5e3924" />
+          </svg>
+        </div>
+
+        <div id="brew-note" class="min-h-[58px] flex items-center justify-center px-4 py-3 mb-6 rounded-2xl bg-amber-300/10 border border-amber-200/20 text-amber-100 text-sm sm:text-base leading-snug transition-all">
+          Start by adding your favorite ingredients below...
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <button id="btn-elaichi" class="ingredient-btn rounded-2xl py-3 px-3 text-sm font-medium cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🌿</span> <span>Add Elaichi</span>
+          </button>
+          <button id="btn-adrak" class="ingredient-btn rounded-2xl py-3 px-3 text-sm font-medium cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🫚</span> <span>Add Adrak</span>
+          </button>
+          <button id="btn-sweet" class="ingredient-btn rounded-2xl py-3 px-3 text-sm font-medium cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🍯</span> <span>Extra Sweetness</span>
+          </button>
+        </div>
+
+        <button id="btn-pour" class="btn-chai w-full py-3.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+          Pour the Chai ☕
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. POLAROID / CAFE COASTER FLIP CARDS -->
+    <section class="fade-up py-12">
+      <div class="text-center mb-8">
+        <p class="text-amber-300/80 text-xs uppercase tracking-[0.22em] font-medium mb-1">Tap to flip</p>
+        <h2 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50 mb-2">Things I Like About You</h2>
+        <p class="text-amber-100/65 text-sm">Just a few small things I notice about you</p>
+      </div>
+
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BIRTHDAY CAKE + TINY TEACUP -->
+    <section class="fade-up py-14">
+      <div class="cafe-card rounded-3xl p-7 sm:p-9 text-center">
+        <p class="text-amber-300/80 text-xs uppercase tracking-[0.22em] font-medium mb-1">Your wish</p>
+        <h2 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50 mb-2">Make a Wish & Blow</h2>
+        <p class="text-amber-100/70 text-sm mb-5">Tap the candles (or the button) to blow them out</p>
+
+        <div class="relative flex justify-center items-end my-5 cursor-pointer select-none">
+          <svg viewBox="0 0 280 190" class="w-64 sm:w-72 h-auto overflow-visible">
+            <ellipse cx="140" cy="175" rx="115" ry="10" fill="rgba(234, 179, 108, 0.14)" />
+            <ellipse cx="122" cy="168" rx="84" ry="10" fill="#d9c3a3" />
+            <ellipse cx="122" cy="165" rx="76" ry="7" fill="#f7ecdb" />
+
+            <rect x="52" y="118" width="140" height="46" rx="10" fill="#4f2f1e" />
+            <path d="M52 128 Q70 138 88 128 T122 128 T156 128 T192 128 L192 118 Q192 108 182 108 L62 108 Q52 108 52 118 Z" fill="#f3dfc4" />
+
+            <rect x="72" y="76" width="100" height="36" rx="8" fill="#683d27" />
+            <path d="M72 85 Q85 94 98 85 T122 85 T146 85 T172 85 L172 76 Q172 68 164 68 L80 68 Q72 68 72 76 Z" fill="#fcf3e4" />
+
+            <g class="candle" data-candle="0">
+              <rect x="88" y="42" width="8" height="28" rx="3" fill="#f2cf94" />
+              <line x1="92" y1="36" x2="92" y2="42" stroke="#3b2618" stroke-width="1.5" />
+              <path class="flame" id="flame-0" d="M92 19 C98 27 99 34 92 36 C85 34 86 27 92 19 Z" fill="#ffbe4f" />
+              <circle class="smoke" id="smoke-0" cx="92" cy="30" r="5" fill="#e5d7c3" />
+            </g>
+            <g class="candle" data-candle="1">
+              <rect x="118" y="36" width="8" height="34" rx="3" fill="#e09a7a" />
+              <line x1="122" y1="30" x2="122" y2="36" stroke="#3b2618" stroke-width="1.5" />
+              <path class="flame delay-1" id="flame-1" d="M122 12 C128 20 129 28 122 30 C115 28 116 20 122 12 Z" fill="#ffd06b" />
+              <circle class="smoke" id="smoke-1" cx="122" cy="24" r="5" fill="#e5d7c3" />
+            </g>
+            <g class="candle" data-candle="2">
+              <rect x="148" y="42" width="8" height="28" rx="3" fill="#f2cf94" />
+              <line x1="152" y1="36" x2="152" y2="42" stroke="#3b2618" stroke-width="1.5" />
+              <path class="flame delay-2" id="flame-2" d="M152 19 C158 27 159 34 152 36 C145 34 146 27 152 19 Z" fill="#ffbe4f" />
+              <circle class="smoke" id="smoke-2" cx="152" cy="30" r="5" fill="#e5d7c3" />
+            </g>
+
+            <!-- Tiny Teacup Next to the Cake -->
+            <g transform="translate(212, 134)">
+              <path class="steam-path steam-2" d="M14 -4 C10 -12 18 -18 14 -26" stroke-width="1.6" />
+              <path d="M2 2 L5 26 Q18 30 31 26 L34 2 Z" fill="#b86b3e" />
+              <path d="M32 8 C41 8 41 20 31 20" fill="none" stroke="#b86b3e" stroke-width="3" />
+              <ellipse cx="18" cy="2" rx="16" ry="4" fill="#6b3b1e" />
+              <ellipse cx="18" cy="2" rx="16" ry="4" fill="none" stroke="#e4b07a" stroke-width="1.5" />
+              <ellipse cx="18" cy="30" rx="22" ry="4" fill="#4f2f1e" />
+            </g>
+          </svg>
+        </div>
+
+        <button id="blow-candles-btn" class="btn-chai px-7 py-3.5 rounded-full text-sm sm:text-base cursor-pointer">
+          Make a Wish & Blow ✨
+        </button>
+
+        <div id="wish-message" class="hidden mt-6 p-4 rounded-2xl bg-amber-300/12 border border-amber-200/25 text-amber-100 text-sm sm:text-base leading-relaxed">
+          I hope every quiet wish you made just now finds its way to you this year. You really deserve good things. ☕✨
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE HANDWRITTEN CAFE LETTER -->
+    <section class="fade-up py-12">
+      <div class="text-center mb-7">
+        <p class="text-amber-300/80 text-xs uppercase tracking-[0.22em] font-medium mb-1">From me to you</p>
+        <h2 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50">A Letter for Today</h2>
+      </div>
+
+      <div class="stationery-paper rounded-2xl p-7 pt-10 sm:p-11 sm:pt-12">
+        <div class="washi-tape"></div>
+        <div class="relative z-10 space-y-4 text-[15px] sm:text-base leading-[32px] text-[#352418]">
+          <p class="font-hand text-3xl sm:text-4xl text-[#26180f] mb-1" id="letter-greeting">Dear Chaiholic,</p>
+          <p id="letter-body" class="whitespace-pre-line">I know you're going to get plenty of wishes today, so I wanted to leave you something that actually feels like us.
+
+Honestly, I'm just glad you're in my life. You have this easy way of making ordinary days feel lighter without trying to be anyone else.
+
+I hope every cup of chai you have this year hits just right, that you get real rest, and that the things you've been quietly building come together.
+
+Happy Birthday, favorite person. Keep that warmth.</p>
+          <div class="pt-5 text-right">
+            <p class="text-sm text-[#6b4f3a]">Always in your corner,</p>
+            <p id="letter-sender" class="font-hand text-3xl sm:text-4xl text-[#26180f] mt-1">Me</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GOLDEN PASSES + "ONE MORE CUP?" -->
+    <section class="fade-up py-12 text-center">
+      <div class="mb-7">
+        <p class="text-amber-300/80 text-xs uppercase tracking-[0.22em] font-medium mb-1">Special Birthday Passes</p>
+        <h2 class="font-serif-cafe text-3xl sm:text-4xl text-amber-50 mb-2">Your Golden Passes</h2>
+        <p class="text-amber-100/70 text-sm">Keep these safe — they're all yours today</p>
+      </div>
+
+      <div class="space-y-4 mb-9 text-left">
+        <div class="golden-pass rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="pass-stamp">Pass 01</span>
+              <span class="text-amber-200/50 text-xs">No expiry</span>
+            </div>
+            <p class="text-amber-50 text-sm sm:text-base font-medium leading-snug">
+              Well... you have another pass to annoy me.
+            </p>
+          </div>
+          <span class="text-2xl shrink-0">🎟️</span>
+        </div>
+
+        <div class="golden-pass rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="pass-stamp">Pass 02</span>
+              <span class="text-amber-200/50 text-xs">Any night</span>
+            </div>
+            <p class="text-amber-50 text-sm sm:text-base font-medium leading-snug">
+              Woww, now you have the pass to talk to me for the entire night.
+            </p>
+          </div>
+          <span class="text-2xl shrink-0">🌙</span>
+        </div>
+
+        <div class="golden-pass rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="pass-stamp">Pass 03</span>
+              <span class="text-amber-200/50 text-xs">No strings</span>
+            </div>
+            <p class="text-amber-50 text-sm sm:text-base font-medium leading-snug">
+              No strings... just whenever you feel to call me honey, you can—I won't complain. 🫠
+            </p>
+          </div>
+          <span class="text-2xl shrink-0">🫠</span>
+        </div>
+      </div>
+
+      <p class="text-amber-100/75 text-sm mb-4">Still here? Okay, one last little thing...</p>
+      <button id="smile-btn" class="px-8 py-4 rounded-full cafe-card border border-amber-300/45 text-amber-100 hover:bg-amber-300/15 hover:scale-105 active:scale-95 transition font-medium text-base cursor-pointer inline-flex items-center gap-2">
+        <span>One More Cup?</span>
+        <span>☕💛</span>
+      </button>
+
+      <p class="text-amber-200/40 text-xs mt-12">
+        Handcrafted for <span class="js-name">Chaiholic</span>
+      </p>
+    </section>
+  </main>
+
+  <!-- SMILE POPUP MODAL -->
+  <div id="smile-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6 bg-black/55 backdrop-blur-sm opacity-0">
+    <div class="cafe-card bg-[#221610]/95 rounded-3xl p-7 max-w-sm w-full text-center border border-amber-200/35 shadow-2xl">
+      <div id="smile-emoji" class="text-4xl mb-3">🎟️</div>
+      <p id="smile-text" class="text-amber-50 text-lg font-medium leading-snug mb-6">
+        Well... you have another pass to annoy me.
+      </p>
+      <div class="flex gap-3 justify-center">
+        <button id="next-smile-btn" class="btn-chai px-5 py-2.5 rounded-full text-sm cursor-pointer">
+          Another one
+        </button>
+        <button id="close-smile-btn" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-amber-100 text-sm cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCREET CUSTOMIZE MODAL -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 bg-black/70 backdrop-blur-md">
+    <div class="cafe-card bg-[#1c120c] rounded-3xl p-6 max-w-md w-full max-h-[88vh] overflow-y-auto border border-amber-200/25">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-cafe text-2xl text-amber-100">Customize this card</h3>
+        <button id="close-editor-btn" class="text-amber-200/60 hover:text-amber-100 text-2xl leading-none px-2 cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-amber-200/60 mb-5">Edit his nickname, your name, or the letter. Saves automatically in this browser.</p>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-amber-200/80 text-xs mb-1">His Nickname</label>
+          <input id="edit-name" type="text" class="w-full rounded-xl bg-white/5 border border-amber-200/20 px-3.5 py-2.5 text-amber-50 focus:outline-none focus:border-amber-300/60" />
+        </div>
+        <div>
+          <label class="block text-amber-200/80 text-xs mb-1">Your Name / Sign-off</label>
+          <input id="edit-sender" type="text" class="w-full rounded-xl bg-white/5 border border-amber-200/20 px-3.5 py-2.5 text-amber-50 focus:outline-none focus:border-amber-300/60" />
+        </div>
+        <div>
+          <label class="block text-amber-200/80 text-xs mb-1">Top Badge Text</label>
+          <input id="edit-date" type="text" class="w-full rounded-xl bg-white/5 border border-amber-200/20 px-3.5 py-2.5 text-amber-50 focus:outline-none focus:border-amber-300/60" />
+        </div>
+        <div>
+          <label class="block text-amber-200/80 text-xs mb-1">The Letter</label>
+          <textarea id="edit-letter" rows="6" class="w-full rounded-xl bg-white/5 border border-amber-200/20 px-3.5 py-2.5 text-amber-50 focus:outline-none focus:border-amber-300/60 leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button id="save-editor-btn" class="btn-chai flex-1 py-3 rounded-xl text-sm cursor-pointer">Save Changes</button>
+        <button id="reset-editor-btn" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-amber-100/80 text-sm cursor-pointer">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // DEFAULT DATA & LOCAL STORAGE
+    // =========================================================
+    const DEFAULT_DATA = {
+      name: "Chaiholic",
+      sender: "Me",
+      date: "Happy Birthday to my favorite person",
+      letter: `I know you're going to get plenty of wishes today, so I wanted to leave you something that actually feels like us.
+
+Honestly, I'm just glad you're in my life. You have this easy way of making ordinary days feel lighter without trying to be anyone else.
+
+I hope every cup of chai you have this year hits just right, that you get real rest, and that the things you've been quietly building come together.
+
+Happy Birthday, favorite person. Keep that warmth.`,
+      cards: [
+        { tag: "01", text: "The way you somehow make even a completely boring day way better just by talking to me." },
+        { tag: "02", text: "Your whole chai obsession—honestly it's cute how seriously you take a good cup." },
+        { tag: "03", text: "How easy it is to be myself around you without ever having to overthink what I say." },
+        { tag: "04", text: "I can talk about literally anything in front of you without even being judged." },
+        { tag: "05", text: "That you're just... you. Calm, funny, and easily my favorite notification on my phone." }
+      ]
+    };
+
+    const SMILE_NOTES = [
+      { emoji: "🎟️", text: "Well... you have another pass to annoy me." },
+      { emoji: "🌙", text: "Woww, now you have the pass to talk to me for the entire night." },
+      { emoji: "🫠", text: "No strings... just whenever you feel to call me honey, you can—I won't complain. 🫠" },
+      { emoji: "☕", text: "Okay but seriously, when are we getting chai?" },
+      { emoji: "💛", text: "Reminder: you're really, really special." },
+      { emoji: "😌", text: "Stop smiling at your phone like that (actually no, don't)." },
+      { emoji: "✨", text: "Happy Birthday again, Chaiholic!" },
+      { emoji: "🎟️", text: "Your next cup of chai is officially on me." }
+    ];
+
+    const STORAGE_KEY = "chaiholic_bday_early_v1";
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return { ...DEFAULT_DATA };
+        return { ...DEFAULT_DATA, ...JSON.parse(saved) };
+      } catch (e) {
+        return { ...DEFAULT_DATA };
+      }
+    }
+
+    let appData = loadData();
+
+    // =========================================================
+    // GENTLE CHIME SOUND (WEB AUDIO API)
+    // =========================================================
+    let isMuted = false;
+    let audioCtx = null;
+
+    function playWarmChime() {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.12 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 1.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 1.5);
+        });
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    const muteBtn = document.getElementById("mute-btn");
+    const soundOnIcon = document.getElementById("sound-on-icon");
+    const soundOffIcon = document.getElementById("sound-off-icon");
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      soundOnIcon.classList.toggle("hidden", isMuted);
+      soundOffIcon.classList.toggle("hidden", !isMuted);
+      if (!isMuted) playWarmChime();
+    });
+
+    // =========================================================
+    // RENDER DATA INTO DOM
+    // =========================================================
+    function renderApp() {
+      document.querySelectorAll(".js-name").forEach(el => el.textContent = appData.name);
+      document.getElementById("display-name").textContent = appData.name;
+      document.getElementById("display-date").textContent = appData.date;
+      document.getElementById("letter-greeting").textContent = `Dear ${appData.name},`;
+      document.getElementById("letter-body").textContent = appData.letter;
+      document.getElementById("letter-sender").textContent = appData.sender;
+
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = "";
+      appData.cards.forEach((card, idx) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = `flip-card ${idx === appData.cards.length - 1 ? "sm:col-span-2" : ""}`;
+        wrapper.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-xs uppercase tracking-[0.22em] text-amber-300/75 mb-2">Coaster ${card.tag}</span>
+              <span class="text-2xl mb-1.5">☕</span>
+              <span class="text-xs text-amber-100/60">Tap to read</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-hand text-2xl sm:text-[26px] leading-snug">${card.text}</p>
+            </div>
+          </div>
+        `;
+        wrapper.addEventListener("click", () => wrapper.classList.toggle("flipped"));
+        grid.appendChild(wrapper);
+      });
+    }
+
+    renderApp();
+
+    // =========================================================
+    // OPENING SCREEN & TRANSITION
+    // =========================================================
+    const openingScreen = document.getElementById("opening-screen");
+    const mainContent = document.getElementById("main-content");
+    const openBtn = document.getElementById("open-surprise-btn");
+
+    openBtn.addEventListener("click", () => {
+      playWarmChime();
+      openingScreen.style.opacity = "0";
+      openingScreen.style.transform = "scale(1.04)";
+      setTimeout(() => {
+        openingScreen.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          mainContent.classList.remove("opacity-0");
+          observeScrollAnimations();
+          launchConfetti(95);
+        });
+      }, 650);
+    });
+
+    // =========================================================
+    // INTERACTIVE BREWING STATION
+    // =========================================================
+    const brewState = { elaichi: false, adrak: false, sweet: false };
+    const chaiLiquid = document.getElementById("chai-liquid");
+    const brewSteam = document.getElementById("brew-steam");
+    const brewNote = document.getElementById("brew-note");
+    const brewStage = document.getElementById("brew-stage");
+
+    function spawnFloatEmoji(emoji) {
+      const el = document.createElement("div");
+      el.className = "float-pop";
+      el.textContent = emoji;
+      el.style.left = `${35 + Math.random() * 30}%`;
+      el.style.top = "45%";
+      brewStage.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    }
+
+    function updateCupVisual() {
+      const count = Object.values(brewState).filter(Boolean).length;
+      const scale = 0.22 + count * 0.22;
+      chaiLiquid.style.transform = `scaleY(${Math.min(scale, 0.94)})`;
+      if (count > 0) brewSteam.classList.remove("opacity-0");
+    }
+
+    document.getElementById("btn-elaichi").addEventListener("click", function () {
+      brewState.elaichi = !brewState.elaichi;
+      this.classList.toggle("added", brewState.elaichi);
+      spawnFloatEmoji("🌿");
+      updateCupVisual();
+      brewNote.textContent = brewState.elaichi
+        ? "Elaichi added — for the calm, cozy evenings we always end up talking."
+        : "Elaichi skipped for now.";
+    });
+
+    document.getElementById("btn-adrak").addEventListener("click", function () {
+      brewState.adrak = !brewState.adrak;
+      this.classList.toggle("added", brewState.adrak);
+      spawnFloatEmoji("🫚");
+      updateCupVisual();
+      brewNote.textContent = brewState.adrak
+        ? "Adrak added — a little warmth for every long day you push through."
+        : "Adrak skipped for now.";
+    });
+
+    document.getElementById("btn-sweet").addEventListener("click", function () {
+      brewState.sweet = !brewState.sweet;
+      this.classList.toggle("added", brewState.sweet);
+      spawnFloatEmoji("🍯");
+      updateCupVisual();
+      brewNote.textContent = brewState.sweet
+        ? "Extra sweetness added — because you already bring enough of it."
+        : "Kept it less sweet.";
+    });
+
+    document.getElementById("btn-pour").addEventListener("click", () => {
+      chaiLiquid.style.transform = "scaleY(0.98)";
+      brewSteam.classList.remove("opacity-0");
+      spawnFloatEmoji("☕");
+      launchConfetti(45);
+      const parts = [];
+      if (brewState.elaichi) parts.push("elaichi");
+      if (brewState.adrak) parts.push("adrak");
+      if (brewState.sweet) parts.push("extra sweetness");
+      const mixText = parts.length ? `with ${parts.join(", ")}` : "classic & strong";
+      brewNote.textContent = `Freshly poured for ${appData.name} (${mixText}). Happy Birthday ☕💛`;
+    });
+
+    // =========================================================
+    // SCROLL FADE-IN OBSERVER
+    // =========================================================
+    function observeScrollAnimations() {
+      const elements = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // =========================================================
+    // BIRTHDAY CAKE CANDLES & WISH
+    // =========================================================
+    let candlesBlown = false;
+    const wishMessage = document.getElementById("wish-message");
+    const blowBtn = document.getElementById("blow-candles-btn");
+
+    function blowOutCandles() {
+      if (candlesBlown) {
+        candlesBlown = false;
+        [0, 1, 2].forEach(i => {
+          document.getElementById(`flame-${i}`).classList.remove("out");
+          document.getElementById(`smoke-${i}`).classList.remove("active");
+        });
+        wishMessage.classList.add("hidden");
+        blowBtn.textContent = "Make a Wish & Blow ✨";
+        return;
+      }
+
+      candlesBlown = true;
+      [0, 1, 2].forEach((i, idx) => {
+        setTimeout(() => {
+          document.getElementById(`flame-${i}`).classList.add("out");
+          const smoke = document.getElementById(`smoke-${i}`);
+          smoke.classList.remove("active");
+          void smoke.offsetWidth;
+          smoke.classList.add("active");
+        }, idx * 140);
+      });
+
+      setTimeout(() => {
+        wishMessage.classList.remove("hidden");
+        blowBtn.textContent = "Relight Candles 🕯️";
+        launchConfetti(110);
+      }, 520);
+    }
+
+    blowBtn.addEventListener("click", blowOutCandles);
+    document.querySelectorAll(".candle").forEach(c => c.addEventListener("click", blowOutCandles));
+
+    // =========================================================
+    // "ONE MORE CUP?" SMILE POPUP MODAL
+    // =========================================================
+    const smileModal = document.getElementById("smile-modal");
+    const smileEmoji = document.getElementById("smile-emoji");
+    const smileText = document.getElementById("smile-text");
+    let smileIndex = 0;
+
+    function showSmileNote() {
+      const note = SMILE_NOTES[smileIndex % SMILE_NOTES.length];
+      smileEmoji.textContent = note.emoji;
+      smileText.textContent = note.text;
+      smileIndex++;
+    }
+
+    document.getElementById("smile-btn").addEventListener("click", () => {
+      showSmileNote();
+      smileModal.classList.remove("hidden");
+      smileModal.classList.add("flex");
+      requestAnimationFrame(() => { smileModal.style.opacity = "1"; });
+    });
+
+    document.getElementById("next-smile-btn").addEventListener("click", showSmileNote);
+
+    document.getElementById("close-smile-btn").addEventListener("click", () => {
+      smileModal.style.opacity = "0";
+      setTimeout(() => {
+        smileModal.classList.add("hidden");
+        smileModal.classList.remove("flex");
+      }, 280);
+    });
+
+    // =========================================================
+    // CUSTOMIZE MODAL
+    // =========================================================
+    const editorModal = document.getElementById("editor-modal");
+    const editName = document.getElementById("edit-name");
+    const editSender = document.getElementById("edit-sender");
+    const editDate = document.getElementById("edit-date");
+    const editLetter = document.getElementById("edit-letter");
+
+    document.getElementById("open-editor-btn").addEventListener("click", () => {
+      editName.value = appData.name;
+      editSender.value = appData.sender;
+      editDate.value = appData.date;
+      editLetter.value = appData.letter;
+      editorModal.classList.remove("hidden");
+      editorModal.classList.add("flex");
+    });
+
+    document.getElementById("close-editor-btn").addEventListener("click", () => {
+      editorModal.classList.add("hidden");
+      editorModal.classList.remove("flex");
+    });
+
+    document.getElementById("save-editor-btn").addEventListener("click", () => {
+      appData.name = editName.value.trim() || DEFAULT_DATA.name;
+      appData.sender = editSender.value.trim() || DEFAULT_DATA.sender;
+      appData.date = editDate.value.trim() || DEFAULT_DATA.date;
+      appData.letter = editLetter.value.trim() || DEFAULT_DATA.letter;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      renderApp();
+      editorModal.classList.add("hidden");
+      editorModal.classList.remove("flex");
+    });
+
+    document.getElementById("reset-editor-btn").addEventListener("click", () => {
+      appData = { ...DEFAULT_DATA };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      renderApp();
+      editName.value = appData.name;
+      editSender.value = appData.sender;
+      editDate.value = appData.date;
+      editLetter.value = appData.letter;
+    });
+
+    // =========================================================
+    // AMBIENT BOKEH CANVAS
+    // =========================================================
+    const bokehCanvas = document.getElementById("bokeh-canvas");
+    const bCtx = bokehCanvas.getContext("2d");
+    let bokehDots = [];
+
+    function resizeCanvases() {
+      bokehCanvas.width = confettiCanvas.width = window.innerWidth;
+      bokehCanvas.height = confettiCanvas.height = window.innerHeight;
+    }
+
+    function initBokeh() {
+      bokehDots = Array.from({ length: 24 }, () => ({
+        x: Math.random() * bokehCanvas.width,
+        y: Math.random() * bokehCanvas.height,
+        r: 12 + Math.random() * 34,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.12 - Math.random() * 0.25,
+        alpha: 0.04 + Math.random() * 0.08
+      }));
+    }
+
+    function drawBokeh() {
+      bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+      bokehDots.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -d.r * 2) {
+          d.y = bokehCanvas.height + d.r;
+          d.x = Math.random() * bokehCanvas.width;
+        }
+        const grad = bCtx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+        grad.addColorStop(0, `rgba(234, 179, 108, ${d.alpha})`);
+        grad.addColorStop(1, "rgba(234, 179, 108, 0)");
+        bCtx.fillStyle = grad;
+        bCtx.beginPath();
+        bCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        bCtx.fill();
+      });
+      requestAnimationFrame(drawBokeh);
+    }
+
+    // =========================================================
+    // GOLDEN CONFETTI CANVAS
+    // =========================================================
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    const CONFETTI_COLORS = ["#f6d38b", "#d89655", "#fff4e0", "#c86d44", "#e7b973"];
+
+    function launchConfetti(count = 90) {
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2 + Math.random() * 3.8,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          alpha: 1
+        });
+      }
+    }
+
+    function drawConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30 && p.alpha > 0.02);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.78) p.alpha -= 0.02;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvases();
+      initBokeh();
+    });
+
+    resizeCanvases();
+    initBokeh();
+    drawBokeh();
+    drawConfetti();
+  </script>
+</body>
+</html>
