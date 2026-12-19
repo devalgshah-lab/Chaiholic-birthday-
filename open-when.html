@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A few notes for later</title>
+
+  <!-- Google Fonts: Playfair Display (serif), Caveat (handwritten), Inter (clean sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* -----------------------------
+       Design Tokens & Reset
+    ------------------------------ */
+    :root {
+      --bg-espresso: #1a120d;
+      --bg-espresso-deep: #120c08;
+      --surface-envelope: #2b1e16;
+      --surface-envelope-front: #34241a;
+      --surface-envelope-flap: #3d2b20;
+      --surface-envelope-border: rgba(226, 184, 126, 0.22);
+      --cream-paper: #f7efe4;
+      --cream-paper-edge: #e8dac7;
+      --ink-dark: #2c1e16;
+      --ink-muted: #6b5444;
+      --caramel: #c88652;
+      --caramel-dark: #9e6235;
+      --gold: #e2b87e;
+      --gold-soft: rgba(226, 184, 126, 0.16);
+      --text-primary: #f6ede2;
+      --text-secondary: #c9b59e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-espresso);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(200, 134, 82, 0.12), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(226, 184, 126, 0.08), transparent 45%),
+        linear-gradient(180deg, #1f150f 0%, var(--bg-espresso) 55%, var(--bg-espresso-deep) 100%);
+      padding: 2.5rem 1.25rem 2rem;
+    }
+
+    /* -----------------------------
+       Floating Dust / Steam Particles
+    ------------------------------ */
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 184, 126, 0.55) 0%, rgba(200, 134, 82, 0) 70%);
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      70% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(18px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* -----------------------------
+       Layout Shell
+    ------------------------------ */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+      max-width: 440px;
+      animation: fadeDown 0.8s ease forwards;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(1.9rem, 5vw, 2.55rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* -----------------------------
+       Envelopes Grid
+    ------------------------------ */
+    .envelopes-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding: 0.25rem 0 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .envelopes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    /* -----------------------------
+       Tactile Envelope Card
+    ------------------------------ */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      width: 100%;
+      padding: 0;
+      font: inherit;
+      text-align: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-wrapper:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    .envelope-wrapper:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 8px;
+      border-radius: 14px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      max-width: 360px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, var(--surface-envelope) 0%, #211610 100%);
+      box-shadow:
+        0 18px 36px -14px rgba(0, 0, 0, 0.72),
+        0 0 0 1px var(--surface-envelope-border),
+        inset 0 1px 0 rgba(255, 232, 200, 0.08);
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+
+    /* Subtle peek of cream paper tucked inside */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 10%;
+      bottom: 10%;
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--cream-paper) 0%, #efe2d1 100%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.is-opening .envelope-letter-peek {
+      transform: translateY(-34%);
+    }
+
+    /* Left & right inner envelope folds */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .envelope-pocket::before {
+      background: linear-gradient(135deg, #2d2018 0%, #231811 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      border-right: 1px solid rgba(226, 184, 126, 0.08);
+    }
+
+    .envelope-pocket::after {
+      background: linear-gradient(225deg, #2d2018 0%, #211610 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    /* Bottom front triangle of envelope */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #3a291f 0%, var(--surface-envelope-front) 55%, #2a1d15 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      z-index: 3;
+      box-shadow: inset 0 -1px 0 rgba(226, 184, 126, 0.14);
+      pointer-events: none;
+    }
+
+    /* Top triangular flap that hinges open */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.55s cubic-bezier(0.25, 0.9, 0.35, 1.05);
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.32));
+    }
+
+    .envelope-flap-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #453124 0%, var(--surface-envelope-flap) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .envelope-wrapper:hover .envelope-flap {
+      transform: rotateX(16deg);
+    }
+
+    .envelope-wrapper.is-opening .envelope-flap {
+      transform: rotateX(170deg);
+      z-index: 0;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #e0a672 0%, var(--caramel) 45%, var(--caramel-dark) 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 2px 4px rgba(255, 236, 209, 0.45),
+        inset 0 -3px 6px rgba(66, 36, 16, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2b1a10;
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(43, 26, 16, 0.28);
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .envelope-wrapper.is-opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    /* Label strip sitting cleanly on the envelope front */
+    .envelope-label {
+      margin-top: 0.9rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      transition: color 0.25s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-label {
+      color: var(--gold);
+    }
+
+    .envelope-hint {
+      margin-top: 0.25rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(201, 181, 158, 0.58);
+    }
+
+    /* -----------------------------
+       Letter Modal Overlay
+    ------------------------------ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(12, 8, 5, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at top right, rgba(200, 134, 82, 0.09), transparent 45%),
+        linear-gradient(180deg, #faf4ec 0%, var(--cream-paper) 65%, #f0e4d3 100%);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 2.1rem 1.75rem 1.75rem;
+      box-shadow:
+        0 28px 60px -12px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(226, 184, 126, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform: translateY(34px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .modal-backdrop.is-open .letter-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Subtle paper ruled lines */
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 98, 53, 0.14);
+      pointer-events: none;
+    }
+
+    .letter-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--caramel-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .letter-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.62rem;
+      line-height: 1.48;
+      color: #312118;
+      margin-bottom: 1.85rem;
+      white-space: pre-line;
+    }
+
+    .letter-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(158, 98, 53, 0.28), transparent);
+      margin-bottom: 1.3rem;
+    }
+
+    .close-btn {
+      display: block;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #3c291d 0%, #261912 100%);
+      color: var(--cream-paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(38, 25, 18, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: linear-gradient(135deg, #4b3425 0%, #2f1f16 100%);
+      transform: translateY(-1px);
+    }
+
+    .close-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* -----------------------------
+       Minimal Footer
+    ------------------------------ */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: rgba(201, 181, 158, 0.48);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating dust/steam particles layer -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <main class="app-container">
+    <header>
+      <div class="eyebrow">
+        <span>&#9749;</span>
+        <span>Open When...</span>
+      </div>
+      <h1>A few notes for later</h1>
+      <p class="subtitle">Open these whenever you actually need them. No rush.</p>
+    </header>
+
+    <section class="envelopes-grid" aria-label="Digital envelopes">
+      <!-- Envelope 1: Stressed -->
+      <button class="envelope-wrapper" type="button" data-note="stressed" aria-label="Open when you're stressed">
+        <div class="envelope">
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap">
+            <div class="envelope-flap-inner"></div>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <!-- Soft leaf / breathe icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c4.5-2.5 7-7 7-12a7 7 0 0 0-7-7C7 2 5 6 5 9c0 5 2.5 9.5 7 12z"/>
+              <path d="M12 21V9"/>
+            </svg>
+          </div>
+        </div>
+        <span class="envelope-label">Open when you're stressed</span>
+        <span class="envelope-hint">Tap to open</span>
+      </button>
+
+      <!-- Envelope 2: Can't sleep -->
+      <button class="envelope-wrapper" type="button" data-note="sleep" aria-label="Open when you can't sleep">
+        <div class="envelope">
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap">
+            <div class="envelope-flap-inner"></div>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <!-- Crescent moon icon -->
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+          </div>
+        </div>
+        <span class="envelope-label">Open when you can't sleep</span>
+        <span class="envelope-hint">Tap to open</span>
+      </button>
+
+      <!-- Envelope 3: Want chai -->
+      <button class="envelope-wrapper" type="button" data-note="chai" aria-label="Open when you want chai">
+        <div class="envelope">
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap">
+            <div class="envelope-flap-inner"></div>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <!-- Steaming cup icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+        </div>
+        <span class="envelope-label">Open when you want chai</span>
+        <span class="envelope-hint">Tap to open</span>
+      </button>
+
+      <!-- Envelope 4: Need a reminder -->
+      <button class="envelope-wrapper" type="button" data-note="reminder" aria-label="Open when you just need a reminder">
+        <div class="envelope">
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap">
+            <div class="envelope-flap-inner"></div>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <!-- Simple warm heart icon -->
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+        </div>
+        <span class="envelope-label">Open when you just need a reminder</span>
+        <span class="envelope-hint">Tap to open</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>For whenever you need it.</footer>
+
+  <!-- Modal / Overlay for Opened Letter -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+    <article class="letter-card" id="letterCard">
+      <span class="letter-tag" id="letterTag">Note</span>
+      <h2 class="letter-heading" id="letterHeading"></h2>
+      <p class="letter-body" id="letterBody"></p>
+      <div class="letter-divider"></div>
+      <button class="close-btn" id="closeBtn" type="button">Fold it back</button>
+    </article>
+  </div>
+
+  <script>
+    // Note contents (natural, warm, conversational)
+    const NOTES = {
+      stressed: {
+        tag: 'Envelope 01',
+        title: "Open when you're stressed",
+        body: "Hey. Whatever is messing with your head right now, just pause for a second and breathe. You don't have to figure out everything tonight. Drink some water, put your phone down for ten minutes after reading this, and take it one thing at a time. You always handle things way better than you think you do. And if you want to just rant about it without getting advice, you know where to find me."
+      },
+      sleep: {
+        tag: 'Envelope 02',
+        title: "Open when you can't sleep",
+        body: "Still up? Same brain refusing to shut off, huh? Just lie back, stop scrolling, and don't try to force yourself to sleep. Tomorrow can wait a few hours. Put on a comfort song, close your eyes for a bit, and let yourself actually rest. Hope your brain quiets down soon—goodnight."
+      },
+      chai: {
+        tag: 'Envelope 03',
+        title: 'Open when you want chai',
+        body: "Consider this your official reminder that you've probably earned a cup by now. Go make a proper one—not a rushed one—and actually sit down while you drink it. Also, your birthday chai pass is still very much valid whenever you decide to redeem it. No expiry date on that one."
+      },
+      reminder: {
+        tag: 'Envelope 04',
+        title: 'Open when you just need a reminder',
+        body: "Just in case nobody said it to you today—you're genuinely a really good person to have around. You make ordinary days a little better just by being yourself, and I really hope you know how much you're appreciated. Don't forget to be a little kinder to yourself too. Happy birthday again."
+      }
+    };
+
+    const envelopes = document.querySelectorAll('.envelope-wrapper');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const letterTag = document.getElementById('letterTag');
+    const letterHeading = document.getElementById('letterHeading');
+    const letterBody = document.getElementById('letterBody');
+    const closeBtn = document.getElementById('closeBtn');
+
+    let activeEnvelope = null;
+
+    // Open envelope flap animation, then reveal cream note card
+    function openEnvelope(wrapper) {
+      try {
+        const key = wrapper.getAttribute('data-note');
+        const note = NOTES[key];
+        if (!note) return;
+
+        activeEnvelope = wrapper;
+        wrapper.classList.add('is-opening');
+
+        letterTag.textContent = note.tag;
+        letterHeading.textContent = note.title;
+        letterBody.textContent = note.body;
+
+        // Allow flap to swing open slightly before sliding note into view
+        window.setTimeout(() => {
+          modalBackdrop.classList.add('is-open');
+          closeBtn.focus();
+        }, 320);
+      } catch (err) {
+        console.error('Error opening envelope:', err);
+      }
+    }
+
+    // Close note card and fold the envelope flap back down
+    function closeEnvelope() {
+      modalBackdrop.classList.remove('is-open');
+      if (activeEnvelope) {
+        const prev = activeEnvelope;
+        window.setTimeout(() => {
+          prev.classList.remove('is-opening');
+        }, 200);
+        activeEnvelope = null;
+      }
+    }
+
+    envelopes.forEach((btn) => {
+      btn.addEventListener('click', () => openEnvelope(btn));
+    });
+
+    closeBtn.addEventListener('click', closeEnvelope);
+
+    modalBackdrop.addEventListener('click', (event) => {
+      if (event.target === modalBackdrop) {
+        closeEnvelope();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+        closeEnvelope();
+      }
+    });
+
+    // Subtle floating dust / steam particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'particle';
+
+        const size = 4 + Math.random() * 14;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${11 + Math.random() * 12}s`;
+        dot.style.animationDelay = `${Math.random() * 10}s`;
+
+        container.appendChild(dot);
+      }
+    }
+
+    window.addEventListener('load', createParticles);
+  </script>
+</body>
+</html>
